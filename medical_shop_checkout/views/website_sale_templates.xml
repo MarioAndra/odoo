@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template
+        id="medical_shop_checkout_address_fields"
+        inherit_id="website_sale.address_form_fields"
+        name="Medical Shop Checkout Address Fields"
+    >
+        <xpath expr="//t[@name='b2b_fields']" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+
+        <xpath expr="//div[@id='div_street']" position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+        </xpath>
+
+        <xpath expr="//div[@id='div_street2']" position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+        </xpath>
+
+        <xpath expr="//div[@id='div_city']" position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+        </xpath>
+
+        <xpath expr="//t[@t-if='zip_before_city']/div[@id='div_zip']" position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+        </xpath>
+
+        <xpath expr="//t[@t-if='not zip_before_city']/div[@id='div_zip']" position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+        </xpath>
+
+        <xpath expr="//div[@id='div_country']" position="replace">
+            <input type="hidden" name="country_id" value="" disabled="disabled"/>
+        </xpath>
+
+        <xpath expr="//div[@id='div_state']" position="replace">
+            <input type="hidden" name="state_id" value="" disabled="disabled"/>
+        </xpath>
+
+        <xpath expr="//input[@name='required_fields']" position="attributes">
+            <attribute name="t-att-value">'name,email,phone'</attribute>
+        </xpath>
+    </template>
+</odoo>
