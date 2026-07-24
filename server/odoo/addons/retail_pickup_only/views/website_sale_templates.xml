@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template
+        id="retail_pickup_only_checkout"
+        inherit_id="website_sale.checkout"
+        name="Retail Pickup Only Checkout"
+    >
+        <xpath expr="//div[@id='shop_checkout']" position="replace">
+            <div id="shop_checkout" class="retail-pickup-checkout">
+                <div class="alert alert-info mb-4" role="status">
+                    <strong>Pickup only.</strong>
+                    <span class="ms-1" t-out="retail_pickup_instructions"/>
+                </div>
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="mb-2">Store pickup</h5>
+                        <p class="text-muted mb-3">
+                            Review your contact details and continue to the payment step to place the
+                            order for in-store pickup.
+                        </p>
+                        <div t-if="retail_store_contact">
+                            <div class="fw-semibold" t-out="retail_store_contact.name"/>
+                            <div t-if="retail_store_contact.phone" t-out="retail_store_contact.phone"/>
+                            <div t-if="retail_store_contact.email" t-out="retail_store_contact.email"/>
+                        </div>
+                    </div>
+                </div>
+                <t t-call="website_sale.billing_address_list">
+                    <t t-set="addresses" t-value="billing_addresses"/>
+                </t>
+            </div>
+        </xpath>
+    </template>
+
+    <template
+        id="retail_pickup_only_address_page"
+        inherit_id="website_sale.address"
+        name="Retail Pickup Only Address Page"
+    >
+        <xpath expr="//div[@id='errors']" position="before">
+            <div class="alert alert-info mb-3" role="status">
+                Your order will be collected from the store. No delivery address or shipping method
+                is required.
+            </div>
+        </xpath>
+    </template>
+
+    <template
+        id="retail_pickup_only_address_on_checkout"
+        inherit_id="website_sale.address_on_checkout"
+        name="Retail Pickup Summary On Checkout"
+    >
+        <xpath expr="//div[@id='delivery_and_billing']" position="replace">
+            <div class="card-body" id="delivery_and_billing" t-if="order.retail_fulfillment_method == 'pickup'">
+                <t t-call="website_sale.address_edit_button"/>
+                <div class="d-flex flex-column flex-lg-row gap-4">
+                    <div class="col">
+                        <p class="badge text-bg-info mb-2">Pickup</p>
+                        <div t-if="retail_store_contact">
+                            <div class="fw-semibold" t-out="retail_store_contact.name"/>
+                            <div t-if="retail_store_contact.street" t-out="retail_store_contact.street"/>
+                            <div
+                                t-if="retail_store_contact.city or retail_store_contact.phone"
+                                t-out="' '.join(filter(None, [retail_store_contact.city or '', retail_store_contact.phone or '']))"
+                            />
+                            <div t-if="retail_store_contact.email" t-out="retail_store_contact.email"/>
+                        </div>
+                        <p class="text-muted mt-3 mb-0" t-out="retail_pickup_instructions"/>
+                    </div>
+                    <div class="col">
+                        <p class="badge text-bg-info mb-2">Customer</p>
+                        <t
+                            t-out="order.partner_invoice_id"
+                            t-options="dict(
+                                widget='contact',
+                                fields=['name', 'email', 'phone'],
+                                no_marker=True,
+                            )"
+                        />
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template
+        id="retail_pickup_only_total"
+        inherit_id="website_sale.total"
+        name="Retail Pickup Total"
+    >
+        <xpath expr="//tr[@name='o_order_delivery']" position="replace">
+            <tr t-if="website_sale_order.retail_fulfillment_method == 'pickup'" name="o_order_delivery">
+                <td class="ps-0 pt-0 pb-2 border-0 text-muted" colspan="2">
+                    Pickup
+                </td>
+                <td class="text-end pe-0 pt-0 pb-2 border-0">
+                    <span>Free</span>
+                </td>
+            </tr>
+            <tr
+                t-else=""
+                t-if="website_sale_order._has_deliverable_products()"
+                name="o_order_delivery"
+            >
+                <td class="ps-0 pt-0 pb-2 border-0 text-muted" colspan="2">
+                    Delivery
+                </td>
+                <td class="text-end pe-0 pt-0 pb-2 border-0">
+                    <span
+                        name="o_message_no_dm_set"
+                        t-att-class="'d-none' if website_sale_order.carrier_id else ''"
+                        title="Price will be updated after choosing a delivery method"
+                    >
+                        -
+                    </span>
+                    <span
+                        t-out="website_sale_order.amount_delivery"
+                        t-att-class="'monetary_field' + ('' if website_sale_order.carrier_id else ' d-none')"
+                        style="white-space: nowrap;"
+                        t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"
+                    />
+                </td>
+            </tr>
+        </xpath>
+    </template>
+
+    <template
+        id="retail_pickup_only_payment"
+        inherit_id="website_sale.payment"
+        name="Retail Pickup Payment"
+    >
+        <xpath expr="//div[@id='address_on_payment']" position="before">
+            <div t-if="sale_order.retail_fulfillment_method == 'pickup'" class="alert alert-info mb-3" role="status">
+                Choose the store payment option below to place your pickup order. Online card
+                processing is intentionally not used in this sprint.
+            </div>
+        </xpath>
+    </template>
+
+    <template
+        id="retail_pickup_only_confirmation"
+        inherit_id="website_sale.confirmation"
+        name="Retail Pickup Confirmation"
+    >
+        <xpath expr="//div[@id='order_name']" position="replace">
+            <div id="order_name" class="mb-4" t-if="order.retail_fulfillment_method == 'pickup'">
+                <div class="alert alert-success mb-4" role="status">
+                    Your pickup order has been placed successfully.
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="mb-3">Order Number</h5>
+                                <p class="h4 mb-0" t-field="order.name"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="mb-3">Pickup Instructions</h5>
+                                <p class="text-muted mb-0" t-out="retail_pickup_instructions"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="mb-3">Store Information</h5>
+                                <div t-if="retail_store_contact">
+                                    <div class="fw-semibold" t-out="retail_store_contact.name"/>
+                                    <div t-if="retail_store_contact.street" t-out="retail_store_contact.street"/>
+                                    <div
+                                        t-if="retail_store_contact.city"
+                                        t-out="retail_store_contact.city"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="mb-3">Contact Information</h5>
+                                <div t-if="retail_store_contact and retail_store_contact.phone">
+                                    <strong>Phone:</strong>
+                                    <span t-out="retail_store_contact.phone"/>
+                                </div>
+                                <div t-if="retail_store_contact and retail_store_contact.email">
+                                    <strong>Email:</strong>
+                                    <span t-out="retail_store_contact.email"/>
+                                </div>
+                                <div class="mt-3" id="retail_invoice_request_status"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

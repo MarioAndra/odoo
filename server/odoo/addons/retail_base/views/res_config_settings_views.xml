@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_config_settings_inherit_retail_base" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.retail.base</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Retail Foundation" name="retail_base_settings">
+                    <block title="Baseline Retail Setup" name="retail_base_foundation_block">
+                        <setting id="retail_base_company" string="Retail Company" help="Shared company used by the retail foundation.">
+                            <field name="retail_company_id"/>
+                        </setting>
+                        <setting id="retail_base_warehouse" string="Retail Warehouse" help="Primary warehouse used by website and POS.">
+                            <field name="retail_warehouse_id" domain="[('company_id', '=', retail_company_id)]"/>
+                        </setting>
+                        <setting id="retail_base_website" string="Retail Website" help="Primary website for the retail storefront.">
+                            <field name="retail_website_id" domain="[('company_id', '=', retail_company_id)]"/>
+                        </setting>
+                        <setting id="retail_base_pos" string="Retail POS" help="Primary point of sale configuration for the retail project.">
+                            <field name="retail_pos_config_id" domain="[('company_id', '=', retail_company_id)]"/>
+                        </setting>
+                        <setting id="retail_base_currency" string="Retail Currency" help="Baseline currency used by the retail implementation.">
+                            <field name="retail_currency_id"/>
+                        </setting>
+                        <setting id="retail_base_language" string="Retail Language" help="Baseline language used by the retail implementation.">
+                            <field name="retail_language_code"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

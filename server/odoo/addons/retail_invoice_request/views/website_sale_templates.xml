@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template
+        id="retail_invoice_request_payment"
+        inherit_id="website_sale.payment"
+        name="Retail Invoice Request Payment"
+    >
+        <xpath expr="//div[@id='payment_method']" position="before">
+            <div
+                t-if="sale_order.retail_fulfillment_method == 'pickup'"
+                class="card mb-3"
+                id="retail_invoice_request_card"
+            >
+                <div class="card-body">
+                    <div class="form-check mb-0">
+                        <input
+                            type="checkbox"
+                            class="form-check-input"
+                            id="retail_invoice_requested"
+                            name="retail_invoice_requested"
+                            t-att-checked="'checked' if retail_invoice_requested else None"
+                        />
+                        <label class="form-check-label" for="retail_invoice_requested">
+                            Request an invoice for this pickup order
+                        </label>
+                    </div>
+                    <p class="text-muted small mb-0 mt-2">
+                        This stores the customer's preference on the sales order and contact for future localization work.
+                    </p>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template
+        id="retail_invoice_request_confirmation"
+        inherit_id="website_sale.confirmation"
+        name="Retail Invoice Request Confirmation"
+    >
+        <xpath expr="//div[@id='retail_invoice_request_status']" position="replace">
+            <div class="mt-3" id="retail_invoice_request_status" t-if="order.retail_fulfillment_method == 'pickup'">
+                <strong>Invoice Request:</strong>
+                <span t-if="retail_invoice_requested">Requested</span>
+                <span t-else="">Not requested</span>
+            </div>
+        </xpath>
+    </template>
+</odoo>

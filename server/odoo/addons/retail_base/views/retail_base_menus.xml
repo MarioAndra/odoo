@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_retail_products" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('sale_ok', '=', True)]</field>
+    </record>
+
+    <record id="action_retail_sales_orders" model="ir.actions.act_window">
+        <field name="name">Sales Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+    </record>
+
+    <record id="action_retail_inventory" model="ir.actions.act_window">
+        <field name="name">Inventory Operations</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,form,kanban</field>
+    </record>
+
+    <record id="action_retail_warehouses" model="ir.actions.act_window">
+        <field name="name">Warehouses</field>
+        <field name="res_model">stock.warehouse</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_retail_website" model="ir.actions.act_window">
+        <field name="name">Website</field>
+        <field name="res_model">website</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_retail_pos" model="ir.actions.act_window">
+        <field name="name">Point of Sale</field>
+        <field name="res_model">pos.config</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_retail_purchases" model="ir.actions.act_window">
+        <field name="name">Purchase Orders</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+    </record>
+
+    <record id="action_retail_invoices" model="ir.actions.act_window">
+        <field name="name">Customer Invoices</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+        <field name="domain">[('move_type', 'in', ('out_invoice', 'out_refund'))]</field>
+    </record>
+
+    <record id="action_retail_settings" model="ir.actions.act_window">
+        <field name="name">Retail Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'retail_base'}</field>
+    </record>
+
+    <menuitem id="menu_retail_root" name="Retail" sequence="4"/>
+    <menuitem id="menu_retail_catalog" name="Catalog" parent="menu_retail_root" action="action_retail_products" sequence="10"/>
+    <menuitem id="menu_retail_sales" name="Sales" parent="menu_retail_root" action="action_retail_sales_orders" sequence="20"/>
+    <menuitem id="menu_retail_inventory" name="Inventory" parent="menu_retail_root" action="action_retail_inventory" sequence="30"/>
+    <menuitem id="menu_retail_warehouses" name="Warehouses" parent="menu_retail_root" action="action_retail_warehouses" sequence="35"/>
+    <menuitem id="menu_retail_website" name="Website" parent="menu_retail_root" action="action_retail_website" sequence="40"/>
+    <menuitem id="menu_retail_pos" name="POS" parent="menu_retail_root" action="action_retail_pos" sequence="50"/>
+    <menuitem id="menu_retail_purchases" name="Purchases" parent="menu_retail_root" action="action_retail_purchases" sequence="60"/>
+    <menuitem id="menu_retail_accounting" name="Accounting" parent="menu_retail_root" action="action_retail_invoices" sequence="70"/>
+    <menuitem id="menu_retail_settings" name="Settings" parent="menu_retail_root" action="action_retail_settings" sequence="90"/>
+</odoo>

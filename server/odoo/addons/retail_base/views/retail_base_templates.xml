@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="retail_base_website_layout_hook" inherit_id="website.layout" name="Retail Base Website Hook">
+        <xpath expr="//body" position="attributes">
+            <attribute name="data-retail-foundation">enabled</attribute>
+        </xpath>
+    </template>
+</odoo>

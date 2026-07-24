@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="retail_base_homepage" inherit_id="website.homepage" name="Retail Base Homepage Simplification">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="oe_structure retail-homepage">
+                <div class="oe_structure oe_empty" id="oe_structure_retail_homepage_top"></div>
+                <t t-set="public_categories" t-value="request.env['product.public.category'].sudo().search([('parent_id', '=', False)], limit=6)"/>
+                <t t-set="featured_products" t-value="request.env['product.template'].sudo().search([('sale_ok', '=', True), ('is_published', '=', True)], limit=8)"/>
+
+                <section class="retail-home-hero s_banner py-5 py-lg-6 o_colored_level" data-name="Retail Hero">
+                    <div class="container">
+                        <div class="row align-items-center g-4 g-lg-5">
+                            <div class="col-lg-6">
+                                <span class="retail-home-kicker badge rounded-pill px-3 py-2 mb-3">Retail storefront</span>
+                                <h1 class="display-4 fw-semibold mb-3">
+                                    Find the products you need with a simpler shopping experience.
+                                </h1>
+                                <p class="lead text-muted mb-4">
+                                    Browse trusted products, jump directly to categories, and reach the shop faster from a cleaner homepage.
+                                </p>
+                                <form action="/shop" method="get" class="retail-home-search mb-4">
+                                    <div class="input-group input-group-lg shadow-sm">
+                                        <input type="search" name="search" class="form-control border-0" placeholder="Search products"/>
+                                        <button type="submit" class="btn btn-primary px-4">Search</button>
+                                    </div>
+                                </form>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="/shop" class="btn btn-primary btn-lg">Browse products</a>
+                                    <a href="/contactus" class="btn btn-outline-secondary btn-lg">Contact us</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="retail-home-hero-panel p-4 p-lg-5">
+                                    <div class="row g-3">
+                                        <div class="col-sm-6">
+                                            <div class="retail-home-stat h-100">
+                                                <strong>Shop faster</strong>
+                                                <p class="mb-0 text-muted">Start with search, featured products, and categories in one place.</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="retail-home-stat h-100">
+                                                <strong>Keep browsing simple</strong>
+                                                <p class="mb-0 text-muted">Focus on products, pricing, and clear paths into the catalog.</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="retail-home-stat retail-home-stat-highlight">
+                                                <strong>Current branding stays intact.</strong>
+                                                <p class="mb-0 text-muted">This sprint refines spacing, layout, and usability without changing your color palette.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section t-if="public_categories" class="retail-home-categories py-5 o_colored_level" data-name="Retail Categories">
+                    <div class="container">
+                        <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4">
+                            <div>
+                                <h2 class="h3 mb-2">Browse by category</h2>
+                                <p class="text-muted mb-0">Start from the main product groups and move quickly into the shop.</p>
+                            </div>
+                            <a href="/shop" class="btn btn-link px-0">View all products</a>
+                        </div>
+                        <div class="row g-3 g-lg-4">
+                            <t t-foreach="public_categories" t-as="category">
+                                <div class="col-6 col-md-4 col-xl-2">
+                                    <a t-att-href="'/shop/category/%s' % slug(category)" class="retail-category-card h-100 text-decoration-none">
+                                        <span class="retail-category-card__name" t-out="category.name"/>
+                                        <span class="retail-category-card__action">Open category</span>
+                                    </a>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+
+                <section t-if="featured_products" class="retail-home-featured py-5 o_colored_level" data-name="Retail Featured Products">
+                    <div class="container">
+                        <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4">
+                            <div>
+                                <h2 class="h3 mb-2">Featured products</h2>
+                                <p class="text-muted mb-0">A focused selection from the current catalog to help customers start browsing.</p>
+                            </div>
+                            <a href="/shop" class="btn btn-link px-0">See the full shop</a>
+                        </div>
+                        <div class="row g-3 g-lg-4">
+                            <t t-foreach="featured_products" t-as="product">
+                                <div class="col-6 col-lg-3">
+                                    <a t-att-href="product.website_url" class="retail-featured-product card h-100 text-decoration-none border-0 shadow-sm">
+                                        <div class="retail-featured-product__image">
+                                            <img t-att-src="'/web/image/product.template/%s/image_512' % product.id" t-att-alt="product.name" class="img-fluid"/>
+                                        </div>
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="h6 mb-2 text-body" t-out="product.name"/>
+                                            <p class="text-muted small mb-3 flex-grow-1" t-out="(product.description_ecommerce or product.description_sale or '')[:110]"/>
+                                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                                <strong class="text-body" t-field="product.list_price" t-options="{'widget': 'monetary', 'display_currency': request.website.company_id.currency_id}"/>
+                                                <span class="btn btn-sm btn-outline-primary">View</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="retail-home-highlights py-5 o_colored_level" data-name="Retail Highlights">
+                    <div class="container">
+                        <div class="row g-3 g-lg-4">
+                            <div class="col-md-4">
+                                <div class="retail-highlight-card h-100">
+                                    <h3 class="h5 mb-2">Clear navigation</h3>
+                                    <p class="mb-0 text-muted">Homepage, shop, categories, products, and cart now follow a simpler browsing path.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="retail-highlight-card h-100">
+                                    <h3 class="h5 mb-2">Focused product discovery</h3>
+                                    <p class="mb-0 text-muted">Search, category entry points, and product cards stay visible without unnecessary clutter.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="retail-highlight-card h-100">
+                                    <h3 class="h5 mb-2">Responsive browsing</h3>
+                                    <p class="mb-0 text-muted">The layout adapts for desktop, tablet, and mobile while preserving the current brand identity.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="oe_structure oe_empty" id="oe_structure_retail_homepage_bottom"></div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="retail_base_website_layout_classes" inherit_id="website.layout" name="Retail Base Website UI Classes">
+        <xpath expr="//body" position="attributes">
+            <attribute name="data-retail-ui">enabled</attribute>
+        </xpath>
+        <xpath expr="//div[@id='wrapwrap']" position="attributes">
+            <attribute name="data-retail-wrap">enabled</attribute>
+        </xpath>
+    </template>
+
+    <template id="retail_base_shop_page" inherit_id="website_sale.products" name="Retail Base Shop UI Simplification">
+        <xpath expr="//div[@id='wrap']" position="attributes">
+            <attribute name="class" add="retail-shop-page" separator=" "/>
+        </xpath>
+        <xpath expr="//header[@id='o_wsale_products_header']" position="attributes">
+            <attribute name="data-retail-shop-header">enabled</attribute>
+        </xpath>
+        <xpath expr="//div[@id='products_grid']" position="attributes">
+            <attribute name="class" add="retail-products-grid" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='products_grid']/header" position="inside">
+            <div class="retail-shop-header-note">
+                Browse categories, search products, and use only the essential controls for finding items quickly.
+            </div>
+        </xpath>
+        <xpath expr="//aside[@id='products_grid_before']" position="attributes">
+            <attribute name="class" add="retail-shop-sidebar" separator=" "/>
+        </xpath>
+    </template>
+
+    <template id="retail_base_product_page" inherit_id="website_sale.product" name="Retail Base Product UI Simplification">
+        <xpath expr="//div[@id='wrap']" position="attributes">
+            <attribute name="class" add="retail-product-page" separator=" "/>
+        </xpath>
+        <xpath expr="//section[@id='product_detail']" position="attributes">
+            <attribute name="data-retail-product-detail">enabled</attribute>
+        </xpath>
+        <xpath expr="//div[@id='product_detail_main']" position="attributes">
+            <attribute name="data-retail-product-main">enabled</attribute>
+        </xpath>
+        <xpath expr="//div[@id='product_details']" position="attributes">
+            <attribute name="data-retail-product-details">enabled</attribute>
+        </xpath>
+        <xpath expr="//div[@id='o_wsale_product_details_content']/form" position="inside">
+            <t t-if="product.description_ecommerce or product.description_sale">
+                <div class="retail-product-summary mb-4">
+                    <div t-if="product.description_ecommerce" t-field="product.description_ecommerce" class="text-muted"/>
+                    <p t-elif="product.description_sale" class="text-muted mb-0" t-out="product.description_sale"/>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="retail_base_cart_page" inherit_id="website_sale.cart" name="Retail Base Cart UI Simplification">
+        <xpath expr="//div[@id='shop_cart']" position="attributes">
+            <attribute name="class" add="retail-cart-page" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='shop_cart']/div[hasclass('d-flex')]" position="replace">
+            <div class="retail-cart-header d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-4">
+                <div>
+                    <h4 class="mb-1">Your cart</h4>
+                    <p class="text-muted mb-0">Review items, update quantities, or continue shopping before moving to checkout.</p>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="/shop" class="btn btn-outline-secondary">Continue shopping</a>
+                    <div class="retail-cart-utility">
+                        <t t-call="website_sale.quick_reorder_button"/>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="retail_base_cart_lines" inherit_id="website_sale.cart_lines" name="Retail Base Cart Lines UI Simplification">
+        <xpath expr="//div[@id='cart_products']" position="attributes">
+            <attribute name="class" add="retail-cart-lines" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_cart_product')]" position="attributes">
+            <attribute name="class" add="retail-cart-line-card" separator=" "/>
+        </xpath>
+    </template>
+</odoo>

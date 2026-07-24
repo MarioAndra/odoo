@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template
+        id="retail_checkout_simple_address_fields"
+        inherit_id="portal.address_form_fields"
+        name="Retail Checkout Simple Address Fields"
+    >
+        <xpath expr="//t[@name='b2b_fields']" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+
+        <xpath expr="//div[@id='div_street']" position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+        </xpath>
+
+        <xpath expr="//div[@id='div_street2']" position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+        </xpath>
+
+        <xpath expr="//div[@id='div_city']" position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+        </xpath>
+
+        <xpath expr="//t[@t-if='zip_before_city']/div[@id='div_zip']" position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+        </xpath>
+
+        <xpath expr="//t[@t-if='not zip_before_city']/div[@id='div_zip']" position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+        </xpath>
+
+        <xpath expr="//div[@id='div_country']" position="replace">
+            <input type="hidden" name="country_id" value="" disabled="disabled"/>
+        </xpath>
+
+        <xpath expr="//div[@id='div_state']" position="replace">
+            <input type="hidden" name="state_id" value="" disabled="disabled"/>
+        </xpath>
+
+        <xpath expr="//input[@name='required_fields']" position="attributes">
+            <attribute name="t-att-value">'name,email,phone'</attribute>
+        </xpath>
+    </template>
+
+    <template
+        id="retail_checkout_simple_address_page"
+        inherit_id="website_sale.address"
+        name="Retail Checkout Simple Address Page"
+    >
+        <xpath expr="//form[@name='address_form']" position="before">
+            <div class="alert alert-info mb-3" role="status">
+                Complete your checkout with name, phone, and email only.
+            </div>
+        </xpath>
+    </template>
+</odoo>
