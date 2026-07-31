@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="retail_owner_dashboard_form" model="ir.ui.view">
+        <field name="name">retail.owner.dashboard.form</field>
+        <field name="model">retail.owner.dashboard</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Retail Dashboard</h1>
+                    </div>
+                    <div>
+                        <button name="%(retail_base.action_retail_products)d" type="action" string="Products" icon="fa-cubes"/>
+                        <button name="%(retail_base.action_retail_sales_orders)d" type="action" string="Sales Orders" icon="fa-shopping-cart"/>
+                        <button name="%(retail_base.action_retail_inventory)d" type="action" string="Inventory" icon="fa-archive"/>
+                        <button name="%(retail_base.action_retail_pos)d" type="action" string="POS" icon="fa-shopping-bag"/>
+                        <button name="%(retail_base.action_retail_invoices)d" type="action" string="Invoices" icon="fa-file-text-o"/>
+                    </div>
+                    <group>
+                        <group string="Sales">
+                            <field name="today_sales" widget="monetary"/>
+                            <field name="orders_awaiting_pickup" string="Website Orders Awaiting Pickup"/>
+                        </group>
+                        <group string="Inventory">
+                            <field name="low_stock_products"/>
+                            <field name="expiring_lots"/>
+                        </group>
+                    </group>
+                    <group string="Accounting">
+                        <field name="pending_accounting_actions"/>
+                    </group>
+                    <group string="Top Selling Products (Last 30 Days)">
+                        <field name="top_selling_products" colspan="2" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_retail_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard</field>
+        <field name="res_model">retail.owner.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="target">main</field>
+    </record>
+
+    <menuitem
+        id="menu_retail_dashboard"
+        name="Dashboard"
+        parent="retail_base.menu_retail_root"
+        action="action_retail_dashboard"
+        sequence="1"/>
+</odoo>
