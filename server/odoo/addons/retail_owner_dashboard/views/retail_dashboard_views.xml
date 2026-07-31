@@ -5,33 +5,72 @@
         <field name="model">retail.owner.dashboard</field>
         <field name="arch" type="xml">
             <form create="false" edit="false" delete="false">
-                <sheet>
-                    <div class="oe_title">
-                        <h1>Retail Dashboard</h1>
+                <sheet class="retail_dashboard">
+                    <div class="retail_dashboard_header">
+                        <div class="oe_title">
+                            <h1>Retail Dashboard</h1>
+                            <div class="retail_dashboard_subtitle">Owner overview for today</div>
+                        </div>
+                        <div class="retail_dashboard_quick_links">
+                            <button name="%(retail_base.action_retail_products)d" type="action" string="Products" icon="fa-cubes" class="btn-secondary"/>
+                            <button name="%(retail_base.action_retail_sales_orders)d" type="action" string="Sales Orders" icon="fa-shopping-cart" class="btn-secondary"/>
+                            <button name="%(retail_base.action_retail_inventory)d" type="action" string="Inventory" icon="fa-archive" class="btn-secondary"/>
+                            <button name="%(retail_base.action_retail_pos)d" type="action" string="POS" icon="fa-shopping-bag" class="btn-secondary"/>
+                            <button name="%(retail_base.action_retail_invoices)d" type="action" string="Invoices" icon="fa-file-text-o" class="btn-secondary"/>
+                        </div>
                     </div>
-                    <div>
-                        <button name="%(retail_base.action_retail_products)d" type="action" string="Products" icon="fa-cubes"/>
-                        <button name="%(retail_base.action_retail_sales_orders)d" type="action" string="Sales Orders" icon="fa-shopping-cart"/>
-                        <button name="%(retail_base.action_retail_inventory)d" type="action" string="Inventory" icon="fa-archive"/>
-                        <button name="%(retail_base.action_retail_pos)d" type="action" string="POS" icon="fa-shopping-bag"/>
-                        <button name="%(retail_base.action_retail_invoices)d" type="action" string="Invoices" icon="fa-file-text-o"/>
+
+                    <div class="row retail_dashboard_kpis">
+                        <div class="col-lg-4 col-md-6 col-12">
+                            <div class="retail_dashboard_kpi_card retail_dashboard_kpi_sales">
+                                <span class="fa fa-line-chart retail_dashboard_kpi_icon" role="img" aria-label="Today's sales"/>
+                                <div class="retail_dashboard_kpi_value"><field name="today_sales" widget="monetary" nolabel="1"/></div>
+                                <div class="retail_dashboard_kpi_label">Today's Sales</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                            <div class="retail_dashboard_kpi_card retail_dashboard_kpi_sales">
+                                <span class="fa fa-shopping-bag retail_dashboard_kpi_icon" role="img" aria-label="POS sales today"/>
+                                <div class="retail_dashboard_kpi_value"><field name="pos_sales_today" widget="monetary" nolabel="1"/></div>
+                                <div class="retail_dashboard_kpi_label">POS Sales Today</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                            <div class="retail_dashboard_kpi_card retail_dashboard_kpi_sales">
+                                <span class="fa fa-shopping-cart retail_dashboard_kpi_icon" role="img" aria-label="Website orders awaiting pickup"/>
+                                <div class="retail_dashboard_kpi_value"><field name="orders_awaiting_pickup" nolabel="1"/></div>
+                                <div class="retail_dashboard_kpi_label">Website Orders Awaiting Pickup</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                            <div class="retail_dashboard_kpi_card retail_dashboard_kpi_inventory">
+                                <span class="fa fa-exclamation-triangle retail_dashboard_kpi_icon" role="img" aria-label="Low stock products"/>
+                                <div class="retail_dashboard_kpi_value"><field name="low_stock_products" nolabel="1"/></div>
+                                <div class="retail_dashboard_kpi_label">Low Stock Products</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                            <div class="retail_dashboard_kpi_card retail_dashboard_kpi_inventory">
+                                <span class="fa fa-hourglass-half retail_dashboard_kpi_icon" role="img" aria-label="Expiring lots"/>
+                                <div class="retail_dashboard_kpi_value"><field name="expiring_lots" nolabel="1"/></div>
+                                <div class="retail_dashboard_kpi_label">Expiring Products / Lots</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                            <div class="retail_dashboard_kpi_card retail_dashboard_kpi_accounting">
+                                <span class="fa fa-file-text-o retail_dashboard_kpi_icon" role="img" aria-label="Pending accounting actions"/>
+                                <div class="retail_dashboard_kpi_value"><field name="pending_accounting_actions" nolabel="1"/></div>
+                                <div class="retail_dashboard_kpi_label">Pending Accounting Actions</div>
+                            </div>
+                        </div>
                     </div>
-                    <group>
-                        <group string="Sales">
-                            <field name="today_sales" widget="monetary"/>
-                            <field name="orders_awaiting_pickup" string="Website Orders Awaiting Pickup"/>
-                        </group>
-                        <group string="Inventory">
-                            <field name="low_stock_products"/>
-                            <field name="expiring_lots"/>
-                        </group>
-                    </group>
-                    <group string="Accounting">
-                        <field name="pending_accounting_actions"/>
-                    </group>
-                    <group string="Top Selling Products (Last 30 Days)">
-                        <field name="top_selling_products" colspan="2" nolabel="1"/>
-                    </group>
+
+                    <div class="retail_dashboard_section">
+                        <h2 class="retail_dashboard_section_title">Top Selling Products (Last 30 Days)</h2>
+                        <div class="retail_dashboard_top_products">
+                            <field name="top_selling_products" nolabel="1"/>
+                        </div>
+                    </div>
                 </sheet>
             </form>
         </field>

@@ -1,5 +1,7 @@
 from datetime import timedelta
 
+from markupsafe import Markup
+
 from odoo import api, fields, models
 
 
@@ -9,6 +11,10 @@ class RetailOwnerDashboard(models.TransientModel):
 
     today_sales = fields.Monetary(
         compute='_compute_today_sales',
+        currency_field='currency_id',
+    )
+    pos_sales_today = fields.Monetary(
+        compute='_compute_pos_sales_today',
         currency_field='currency_id',
     )
     currency_id = fields.Many2one(
@@ -37,8 +43,9 @@ class RetailOwnerDashboard(models.TransientModel):
         compute='_compute_pending_accounting_actions',
     )
 
-    top_selling_products = fields.Text(
+    top_selling_products = fields.Html(
         compute='_compute_top_selling_products',
+        sanitize=False,
     )
 
     @api.depends_context('uid')
@@ -55,6 +62,21 @@ class RetailOwnerDashboard(models.TransientModel):
                 domain, ['amount_total:sum'], []
             )
             record.today_sales = result[0]['amount_total'] if result else 0.0
+
+    @api.depends_context('uid')
+    def _compute_pos_sales_today(self):
+        today = fields.Datetime.to_datetime(fields.Date.today())
+        tomorrow = today + timedelta(days=1)
+        domain = [
+            ('state', 'in', ('paid', 'done')),
+            ('date_order', '>=', today),
+            ('date_order', '<', tomorrow),
+        ]
+        for record in self:
+            result = self.env['pos.order'].read_group(
+                domain, ['amount_total:sum'], []
+            )
+            record.pos_sales_today = result[0]['amount_total'] if result else 0.0
 
     @api.depends_context('uid')
     def _compute_orders_awaiting_pickup(self):
@@ -118,8 +140,14 @@ class RetailOwnerDashboard(models.TransientModel):
                 lazy=False,
             )
             grouped.sort(key=lambda g: g['product_uom_qty'], reverse=True)
-            lines = []
+            rows = []
             for g in grouped[:5]:
                 name = g['product_id'][1] if isinstance(g['product_id'], (list, tuple)) else str(g['product_id'])
-                lines.append(f"{name} — {g['product_uom_qty']}")
-            record.top_selling_products = '\n'.join(lines)
+                qty = f"{g['product_uom_qty']:g}"
+                rows.append(
+                    Markup('<li><span class="retail_top_product_name">') + Markup.escape(name) +
+                    Markup(f'</span><span class="retail_top_product_qty">{qty} units</span></li>')
+                )
+            record.top_selling_products = Markup(
+                '<ul class="retail_top_products">' + ''.join(rows) + '</ul>'
+            )

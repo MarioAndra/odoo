@@ -10,6 +10,11 @@
         'security/ir.model.access.csv',
         'views/retail_dashboard_views.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'retail_owner_dashboard/static/src/scss/retail_dashboard.scss',
+        ],
+    },
     'installable': True,
     'application': False,
 }
