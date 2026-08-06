@@ -33,13 +33,13 @@ class RetailPickupOnlyWebsiteSale(WebsiteSale):
 
     def _retail_get_store_contact(self):
         warehouse_param = request.env['ir.config_parameter'].sudo().get_param(
-            'retail_base.retail_warehouse_id'
+            'retail_base.warehouse_id'
         )
         if warehouse_param and warehouse_param.isdigit():
             warehouse = request.env['stock.warehouse'].sudo().browse(int(warehouse_param)).exists()
             if warehouse and warehouse.partner_id:
                 return warehouse.partner_id
-        return request.website.company_id.partner_id
+        return request.website.company_id.partner_id.sudo()
 
     def _retail_get_pickup_instructions(self):
         return _(
@@ -128,7 +128,10 @@ class RetailPickupOnlyWebsiteSale(WebsiteSale):
         if not self._is_retail_pickup_order(order_sudo):
             return response
 
-        payload = json.loads(response)
+        if response.status_code in (301, 302, 303, 307, 308):
+            return response
+
+        payload = json.loads(response.get_data(as_text=True) or '{}')
         if not payload.get('invalid_fields') and order_sudo.partner_invoice_id:
             order_sudo._update_address(order_sudo.partner_invoice_id.id, ['partner_shipping_id'])
             order_sudo.write({

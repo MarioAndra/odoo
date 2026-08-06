@@ -9,6 +9,7 @@
     'data': [
         'data/payment_method_data.xml',
         'data/payment_provider_data.xml',
+        'views/website_sale_templates.xml',
     ],
     'assets': {
         'web.assets_frontend': [

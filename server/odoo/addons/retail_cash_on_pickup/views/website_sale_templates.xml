@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Order confirmation page redesign for Cash on Pickup orders (UI only).
+
+        When the last transaction of the order was paid with the Cash on Pickup
+        provider, the confirmation page is rendered as a clean success screen:
+        - success icon + heading
+        - WhatsApp / prepare-for-delivery messages
+        - "Continue Shopping" and "Return To Homepage" buttons
+        - order number (informational)
+
+        No checkout logic, sale order creation, payment processing or standard
+        confirmation flow is touched. Non-cash orders keep the standard Odoo
+        confirmation page untouched.
+
+        The `cash_on_pickup_confirmation` flag is set right after `tx_sudo` and
+        propagates to `website_sale.checkout_layout` (it is called through a
+        `t-call`, so variables set by the caller are visible there), which is
+        used to hide the cart summary columns and give the page a single
+        centered column for these orders.
+    -->
+
+    <template
+        id="retail_cash_on_pickup_confirmation_page"
+        inherit_id="website_sale.confirmation"
+        name="Retail Cash On Pickup Confirmation Page"
+    >
+        <xpath expr="//t[@t-call='website_sale.checkout_layout']/t[@t-set='tx_sudo']" position="after">
+            <t
+                t-set="cash_on_pickup_confirmation"
+                t-value="tx_sudo and tx_sudo.provider_id.custom_mode == 'cash_on_pickup'"
+            />
+        </xpath>
+
+        <xpath expr="//div[hasclass('justify-content-between')]" position="attributes">
+            <attribute name="t-if">(tx_sudo.state in ['pending', 'done'] or not order.amount_total) and not cash_on_pickup_confirmation</attribute>
+        </xpath>
+
+        <xpath expr="//p[hasclass('alert-info')]" position="attributes">
+            <attribute name="t-if">request.env['res.users']._get_signup_invitation_scope() == 'b2c' and request.website.is_public_user() and not cash_on_pickup_confirmation</attribute>
+        </xpath>
+
+        <xpath expr="//div[@id='oe_structure_website_sale_confirmation_1']" position="attributes">
+            <attribute name="t-if">not cash_on_pickup_confirmation</attribute>
+        </xpath>
+
+        <xpath expr="//t[@t-call='website_sale.payment_confirmation_status']" position="replace">
+            <t t-if="not cash_on_pickup_confirmation">
+                <t t-call="website_sale.payment_confirmation_status"/>
+            </t>
+            <t t-if="cash_on_pickup_confirmation">
+                <div name="order_confirmation" class="d-none" t-att-data-order-id="order.id"/>
+            </t>
+        </xpath>
+
+        <xpath expr="//div[t[@t-call='website_sale.address_on_checkout']]" position="attributes">
+            <attribute name="t-if">not cash_on_pickup_confirmation</attribute>
+        </xpath>
+
+        <xpath expr="//div[@id='oe_structure_website_sale_confirmation_2']" position="attributes">
+            <attribute name="t-if">not cash_on_pickup_confirmation</attribute>
+        </xpath>
+
+        <xpath expr="//div[hasclass('d-lg-none')]" position="attributes">
+            <attribute name="t-if">not cash_on_pickup_confirmation</attribute>
+        </xpath>
+
+        <xpath expr="//div[@id='order_name']" position="replace">
+            <t t-if="cash_on_pickup_confirmation">
+                <div id="order_name" class="mb-4">
+                    <section class="card border-0 shadow-sm overflow-hidden">
+                        <div class="card-body p-4 p-lg-5 text-center">
+                            <div
+                                class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center flex-shrink-0 mb-4"
+                                style="width: 88px; height: 88px;"
+                            >
+                                <i class="fa fa-check fa-2x" aria-hidden="true"/>
+                            </div>
+                            <h1 class="display-6 fw-semibold mb-3">
+                                Your order has been received successfully.
+                            </h1>
+                            <p class="lead text-muted mx-auto mb-3" style="max-width: 640px;">
+                                Thank you for your order. Our team will contact you via WhatsApp
+                                shortly to confirm your order and arrange the delivery.
+                            </p>
+                            <p class="text-muted mx-auto mb-4" style="max-width: 640px;">
+                                Your order is now being reviewed and will be prepared for delivery
+                                as soon as possible.
+                            </p>
+                            <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 mb-4">
+                                <a href="/shop" class="btn btn-primary btn-lg">
+                                    Continue Shopping
+                                </a>
+                                <a href="/" class="btn btn-outline-secondary btn-lg">
+                                    Return To Homepage
+                                </a>
+                            </div>
+                            <div class="text-muted small">
+                                Order Number: <strong t-field="order.name"/>
+                            </div>
+                            <div class="d-none">
+                                <div id="retail_invoice_request_status"/>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+            <t t-else="">
+                <div id="order_name" class="mb-4">
+                    <h5>
+                        <span>Order</span>
+                        <span t-field="order.name"/>
+                    </h5>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <template
+        id="retail_cash_on_pickup_checkout_layout"
+        inherit_id="website_sale.checkout_layout"
+        name="Retail Cash On Pickup Checkout Layout"
+    >
+        <xpath expr="//div[contains(@t-attf-class, 'oe_cart')]" position="attributes">
+            <attribute name="t-attf-class">oe_clear_stucture oe_cart col-12 #{'col-lg-12' if cash_on_pickup_confirmation else ('col-lg-7' if website_sale_order and website_sale_order.website_order_line else '')}</attribute>
+        </xpath>
+
+        <xpath expr="//div[hasclass('o_wsale_shorter_cart_summary')]" position="attributes">
+            <attribute name="t-if">not cash_on_pickup_confirmation and show_shorter_cart_summary</attribute>
+        </xpath>
+
+        <xpath expr="//div[hasclass('o_total_card')]/.." position="replace">
+            <div
+                t-if="not cash_on_pickup_confirmation and not show_shorter_cart_summary"
+                class="d-none d-lg-block offset-xxl-1 col-12 col-lg-5 col-xxl-4 rounded"
+            >
+                <div class="o_total_card card sticky-lg-top o_wsale_sticky_object mb-3 mb-lg-0">
+                    <div class="card-body p-lg-4 pt-lg-3">
+                        <div class="d-none d-lg-block">
+                            <t t-call="website_sale.cart_summary_content"/>
+                            <t t-call="website_sale.total">
+                                <t t-set="_cart_total_classes" t-valuef="border-top pt-2"/>
+                            </t>
+                        </div>
+                        <div t-if="show_navigation_button" class="o_cta_navigation_container px-0">
+                            <t t-call="website_sale.navigation_buttons"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>
