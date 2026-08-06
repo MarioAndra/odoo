@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Arabic print polish for the standard account invoice.
+
+        The report body already gets dir=rtl from res.lang.direction when the
+        language is ar_SY (see web/views/report_templates.xml), and the
+        column/amount alignment classes are logical (Bootstrap start/end), so
+        the layout mirrors correctly. What we add here is:
+          - a defensive dir attribute on the page content,
+          - an Arabic-friendly font stack so glyphs render clearly in the PDF.
+    -->
+    <template id="retail_invoice_document" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[hasclass('page')]" position="attributes">
+            <attribute name="t-att-dir">'rtl' if lang == 'ar_SY' else 'ltr'</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('page')]" position="inside">
+            <style t-if="lang == 'ar_SY'">
+                .page, .page * {
+                    font-family: 'Tahoma', 'Segoe UI', 'Noto Naskh Arabic', sans-serif;
+                }
+            </style>
+        </xpath>
+    </template>
+
+    <template id="retail_invoice_force_ar" inherit_id="account.report_invoice">
+        <!-- The shop is Arabic-only: force the invoice content language to ar_SY
+             regardless of the partner's language, and mirror the whole document
+             right-to-left regardless of the user/session language. -->
+        <xpath expr="//t[@t-set='lang']" position="attributes">
+            <attribute name="t-value">'ar_SY'</attribute>
+        </xpath>
+        <xpath expr="//t[@t-call='account.report_invoice_document']" position="replace">
+            <div t-att-dir="'rtl'">
+                <t t-if="o._get_name_invoice_report() == 'account.report_invoice_document'"
+                   t-call="account.report_invoice_document"
+                   t-lang="lang"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

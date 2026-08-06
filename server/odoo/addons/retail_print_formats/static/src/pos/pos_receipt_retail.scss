@@ -1,0 +1,17 @@
+// Arabic retail POS receipt.
+//
+// NOTE on scoping: the repo convention scopes frontend SCSS under
+// body[data-retail-ui="enabled"]; the POS is a separate application (no
+// website builder), so this file scopes every rule under the receipt itself,
+// which only exists while rendering a receipt — nothing outside the receipt
+// is affected.
+.pos-receipt.pos-receipt-retail {
+    font-family: 'Tahoma', 'Segoe UI', 'Noto Naskh Arabic', sans-serif;
+    line-height: 1.4;
+
+    // The core receipt CSS floats amounts right; in an RTL receipt the amounts
+    // belong on the left, mirroring the labels that flow from the right.
+    .pos-receipt-right-align {
+        float: left;
+    }
+}

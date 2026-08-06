@@ -1,0 +1,325 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* retail_base
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260715\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-06 13:07+0000\n"
+"PO-Revision-Date: 2026-08-06 13:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "<span class=\"btn btn-sm btn-outline-primary\">View</span>"
+msgstr "<span class=\"btn btn-sm btn-outline-primary\">عرض</span>"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "<span class=\"retail-category-card__action\">Open category</span>"
+msgstr "<span class=\"retail-category-card__action\">فتح الفئة</span>"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid ""
+"<span class=\"retail-home-kicker badge rounded-pill px-3 py-2 mb-3\">Retail "
+"storefront</span>"
+msgstr "<span class=\"retail-home-kicker badge rounded-pill px-3 py-2 mb-3\">واجهة متجر التجزئة</span>"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "<strong>Current branding stays intact.</strong>"
+msgstr "<strong>تبقى الهوية الحالية كما هي.</strong>"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "<strong>Keep browsing simple</strong>"
+msgstr "<strong>تصفح بسيط</strong>"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "<strong>Shop faster</strong>"
+msgstr "<strong>تسوق أسرع</strong>"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid ""
+"A focused selection from the current catalog to help customers start "
+"browsing."
+msgstr "مجموعة مختارة من الكتالوج الحالي لمساعدة العملاء على بدء التصفح."
+#. module: retail_base
+#: model:ir.ui.menu,name:retail_base.menu_retail_accounting
+msgid "Accounting"
+msgstr "المحاسبة"
+#. module: retail_base
+#: model:ir.model.fields.selection,name:retail_base.selection__res_config_settings__retail_language_code__ar_sy
+msgid "Arabic (Syria)"
+msgstr "العربية (سوريا)"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.view_res_config_settings_inherit_retail_base
+msgid "Baseline Retail Setup"
+msgstr "الإعداد الأساسي للتجزئة"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.view_res_config_settings_inherit_retail_base
+msgid "Baseline currency used by the retail implementation."
+msgstr "العملة الأساسية المستخدمة في تطبيق التجزئة."
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.view_res_config_settings_inherit_retail_base
+msgid "Baseline language used by the retail implementation."
+msgstr "اللغة الأساسية المستخدمة في تطبيق التجزئة."
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "Browse by category"
+msgstr "تصفح حسب الفئة"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_shop_page
+msgid ""
+"Browse categories, search products, and use only the essential controls for "
+"finding items quickly."
+msgstr "تصفح الفئات وابحث عن المنتجات واستخدم فقط الأدوات الأساسية للعثور على العناصر بسرعة."
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "Browse products"
+msgstr "تصفح المنتجات"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid ""
+"Browse trusted products, jump directly to categories, and reach the shop "
+"faster from a cleaner homepage."
+msgstr "تصفح المنتجات الموثوقة وانتقل مباشرة إلى الفئات للوصول إلى المتجر أسرع من واجهة رئيسية أنظف."
+#. module: retail_base
+#: model:ir.ui.menu,name:retail_base.menu_retail_catalog
+msgid "Catalog"
+msgstr "الكتالوج"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "Clear navigation"
+msgstr "تنقل واضح"
+#. module: retail_base
+#: model:ir.model,name:retail_base.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات"
+
+
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "Contact us"
+msgstr "تواصل معنا"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_cart_page
+msgid "Continue shopping"
+msgstr "متابعة التسوق"
+#. module: retail_base
+#: model:ir.actions.act_window,name:retail_base.action_retail_invoices
+msgid "Customer Invoices"
+msgstr "فواتير العملاء"
+#. module: retail_base
+#: model:ir.model.fields,field_description:retail_base.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:retail_base.field_retail_base_mixin__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+
+#. module: retail_base
+#: model:ir.model.fields.selection,name:retail_base.selection__res_config_settings__retail_language_code__en_us
+msgid "English (US)"
+msgstr "الإنجليزية (الولايات المتحدة)"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "Featured products"
+msgstr "منتجات مميزة"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "Find the products you need with a simpler shopping experience."
+msgstr "اعثر على المنتجات التي تحتاجها بتجربة تسوق أبسط."
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "Focus on products, pricing, and clear paths into the catalog."
+msgstr "التركيز على المنتجات والأسعار ومسارات واضحة نحو الكتالوج."
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "Focused product discovery"
+msgstr "اكتشاف منتجات مركّز"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid ""
+"Homepage, shop, categories, products, and cart now follow a simpler browsing"
+" path."
+msgstr "تتبع الواجهة الرئيسية والمتجر والفئات والمنتجات وسلة التسوق الآن مسار تصفح أبسط."
+#. module: retail_base
+#: model:ir.model.fields,field_description:retail_base.field_res_config_settings__id
+#: model:ir.model.fields,field_description:retail_base.field_retail_base_mixin__id
+msgid "ID"
+msgstr "المُعرف"
+
+
+#. module: retail_base
+#: model:ir.ui.menu,name:retail_base.menu_retail_inventory
+msgid "Inventory"
+msgstr "المخزون"
+#. module: retail_base
+#: model:ir.actions.act_window,name:retail_base.action_retail_inventory
+msgid "Inventory Operations"
+msgstr "عمليات المخزون"
+#. module: retail_base
+#: model:ir.ui.menu,name:retail_base.menu_retail_pos
+msgid "POS"
+msgstr "نقطة البيع"
+#. module: retail_base
+#: model:ir.actions.act_window,name:retail_base.action_retail_pos
+msgid "Point of Sale"
+msgstr "نقطة البيع"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.view_res_config_settings_inherit_retail_base
+msgid "Primary point of sale configuration for the retail project."
+msgstr "إعداد نقطة البيع الأساسي لمشروع التجزئة."
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.view_res_config_settings_inherit_retail_base
+msgid "Primary warehouse used by website and POS."
+msgstr "المستودع الأساسي المستخدم في الموقع ونقطة البيع."
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.view_res_config_settings_inherit_retail_base
+msgid "Primary website for the retail storefront."
+msgstr "الموقع الإلكتروني الأساسي لواجهة متجر التجزئة."
+#. module: retail_base
+#: model:ir.actions.act_window,name:retail_base.action_retail_products
+msgid "Products"
+msgstr "المنتجات"
+#. module: retail_base
+#: model:ir.actions.act_window,name:retail_base.action_retail_purchases
+msgid "Purchase Orders"
+msgstr "أوامر الشراء"
+#. module: retail_base
+#: model:ir.ui.menu,name:retail_base.menu_retail_purchases
+msgid "Purchases"
+msgstr "المشتريات"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "Responsive browsing"
+msgstr "تصفح متجاوب"
+#. module: retail_base
+#: model:ir.module.category,name:retail_base.module_category_retail
+#: model:ir.ui.menu,name:retail_base.menu_retail_root
+msgid "Retail"
+msgstr "التجزئة"
+#. module: retail_base
+#: model:ir.model,name:retail_base.model_retail_base_mixin
+msgid "Retail Base Mixin"
+msgstr "مزيج أساس التجزئة"
+#. module: retail_base
+#: model:ir.model.fields,field_description:retail_base.field_res_config_settings__retail_company_id
+#: model_terms:ir.ui.view,arch_db:retail_base.view_res_config_settings_inherit_retail_base
+msgid "Retail Company"
+msgstr "شركة التجزئة"
+#. module: retail_base
+#: model:ir.model.fields,field_description:retail_base.field_res_config_settings__retail_currency_id
+#: model_terms:ir.ui.view,arch_db:retail_base.view_res_config_settings_inherit_retail_base
+msgid "Retail Currency"
+msgstr "عملة التجزئة"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.view_res_config_settings_inherit_retail_base
+msgid "Retail Foundation"
+msgstr "أساس التجزئة"
+#. module: retail_base
+#: model:ir.model.fields,field_description:retail_base.field_res_config_settings__retail_language_code
+#: model_terms:ir.ui.view,arch_db:retail_base.view_res_config_settings_inherit_retail_base
+msgid "Retail Language"
+msgstr "لغة التجزئة"
+#. module: retail_base
+#: model:ir.model.fields,field_description:retail_base.field_res_config_settings__retail_pos_config_id
+#: model_terms:ir.ui.view,arch_db:retail_base.view_res_config_settings_inherit_retail_base
+msgid "Retail POS"
+msgstr "نقطة بيع التجزئة"
+#. module: retail_base
+#: model:ir.actions.act_window,name:retail_base.action_retail_settings
+msgid "Retail Settings"
+msgstr "إعدادات التجزئة"
+#. module: retail_base
+#: model:ir.model.fields,field_description:retail_base.field_res_config_settings__retail_warehouse_id
+#: model_terms:ir.ui.view,arch_db:retail_base.view_res_config_settings_inherit_retail_base
+msgid "Retail Warehouse"
+msgstr "مستودع التجزئة"
+#. module: retail_base
+#: model:ir.model.fields,field_description:retail_base.field_res_config_settings__retail_website_id
+#: model_terms:ir.ui.view,arch_db:retail_base.view_res_config_settings_inherit_retail_base
+msgid "Retail Website"
+msgstr "موقع التجزئة"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_cart_page
+msgid ""
+"Review items, update quantities, or continue shopping before moving to "
+"checkout."
+msgstr "راجع العناصر أو حدّث الكميات أو تابع التسوق قبل الانتقال إلى إتمام الطلب."
+#. module: retail_base
+#: model:ir.ui.menu,name:retail_base.menu_retail_sales
+msgid "Sales"
+msgstr "المبيعات"
+#. module: retail_base
+#: model:ir.actions.act_window,name:retail_base.action_retail_sales_orders
+msgid "Sales Orders"
+msgstr "أوامر المبيعات"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "Search"
+msgstr "بحث"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "Search products"
+msgstr "ابحث عن المنتجات"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid ""
+"Search, category entry points, and product cards stay visible without "
+"unnecessary clutter."
+msgstr "يبقى البحث ونقاط الدخول إلى الفئات وبطاقات المنتجات ظاهرة دون عناصر مشتتة غير ضرورية."
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "See the full shop"
+msgstr "شاهد المتجر كاملاً"
+#. module: retail_base
+#: model:ir.ui.menu,name:retail_base.menu_retail_settings
+msgid "Settings"
+msgstr "الإعدادات"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.view_res_config_settings_inherit_retail_base
+msgid "Shared company used by the retail foundation."
+msgstr "الشركة المشتركة المستخدمة في أساس التجزئة."
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "Start from the main product groups and move quickly into the shop."
+msgstr "ابدأ من مجموعات المنتجات الرئيسية وانتقل بسرعة إلى المتجر."
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "Start with search, featured products, and categories in one place."
+msgstr "ابدأ بالبحث والمنتجات المميزة والفئات في مكان واحد."
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid ""
+"The layout adapts for desktop, tablet, and mobile while preserving the "
+"current brand identity."
+msgstr "يتكيف التصميم مع الكمبيوتر واللوحي والجوال مع الحفاظ على الهوية الحالية للعلامة."
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid ""
+"This sprint refines spacing, layout, and usability without changing your "
+"color palette."
+msgstr "تحسّن هذه المرحلة التباعد والتصميم وسهولة الاستخدام دون تغيير لوحة الألوان."
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_homepage
+msgid "View all products"
+msgstr "عرض كل المنتجات"
+#. module: retail_base
+#: model:ir.actions.act_window,name:retail_base.action_retail_warehouses
+#: model:ir.ui.menu,name:retail_base.menu_retail_warehouses
+msgid "Warehouses"
+msgstr "المستودعات"
+#. module: retail_base
+#: model:ir.actions.act_window,name:retail_base.action_retail_website
+#: model:ir.ui.menu,name:retail_base.menu_retail_website
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+#. module: retail_base
+#: model_terms:ir.ui.view,arch_db:retail_base.retail_base_cart_page
+msgid "Your cart"
+msgstr "سلة التسوق الخاصة بك"

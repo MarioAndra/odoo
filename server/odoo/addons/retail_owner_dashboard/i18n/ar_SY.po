@@ -1,0 +1,169 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* retail_owner_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260715\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-06 13:07+0000\n"
+"PO-Revision-Date: 2026-08-06 13:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid ""
+"<span class=\"fa fa-exclamation-triangle retail_dashboard_kpi_icon\" "
+"role=\"img\" aria-label=\"Low stock products\"/>"
+msgstr "<span class=\"fa fa-exclamation-triangle retail_dashboard_kpi_icon\" role=\"img\" aria-label=\"المنتجات منخفضة المخزون\"/>"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid ""
+"<span class=\"fa fa-file-text-o retail_dashboard_kpi_icon\" role=\"img\" "
+"aria-label=\"Pending accounting actions\"/>"
+msgstr "<span class=\"fa fa-file-text-o retail_dashboard_kpi_icon\" role=\"img\" aria-label=\"إجراءات محاسبية معلقة\"/>"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid ""
+"<span class=\"fa fa-hourglass-half retail_dashboard_kpi_icon\" role=\"img\" "
+"aria-label=\"Expiring lots\"/>"
+msgstr "<span class=\"fa fa-hourglass-half retail_dashboard_kpi_icon\" role=\"img\" aria-label=\"دفعات على وشك الانتهاء\"/>"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid ""
+"<span class=\"fa fa-line-chart retail_dashboard_kpi_icon\" role=\"img\" "
+"aria-label=\"Today's sales\"/>"
+msgstr "<span class=\"fa fa-line-chart retail_dashboard_kpi_icon\" role=\"img\" aria-label=\"مبيعات اليوم\"/>"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid ""
+"<span class=\"fa fa-shopping-bag retail_dashboard_kpi_icon\" role=\"img\" "
+"aria-label=\"POS sales today\"/>"
+msgstr "<span class=\"fa fa-shopping-bag retail_dashboard_kpi_icon\" role=\"img\" aria-label=\"مبيعات نقطة البيع اليوم\"/>"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid ""
+"<span class=\"fa fa-shopping-cart retail_dashboard_kpi_icon\" role=\"img\" "
+"aria-label=\"Website orders awaiting pickup\"/>"
+msgstr "<span class=\"fa fa-shopping-cart retail_dashboard_kpi_icon\" role=\"img\" aria-label=\"طلبات الموقع بانتظار الاستلام\"/>"
+#. module: retail_owner_dashboard
+#: model:ir.model.fields,field_description:retail_owner_dashboard.field_retail_owner_dashboard__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+#. module: retail_owner_dashboard
+#: model:ir.model.fields,field_description:retail_owner_dashboard.field_retail_owner_dashboard__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+#. module: retail_owner_dashboard
+#: model:ir.model.fields,field_description:retail_owner_dashboard.field_retail_owner_dashboard__currency_id
+msgid "Currency"
+msgstr "العملة"
+#. module: retail_owner_dashboard
+#: model:ir.actions.act_window,name:retail_owner_dashboard.action_retail_dashboard
+#: model:ir.ui.menu,name:retail_owner_dashboard.menu_retail_dashboard
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+#. module: retail_owner_dashboard
+#: model:ir.model.fields,field_description:retail_owner_dashboard.field_retail_owner_dashboard__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+#. module: retail_owner_dashboard
+#: model:ir.model.fields,field_description:retail_owner_dashboard.field_retail_owner_dashboard__expiring_lots
+msgid "Expiring Lots"
+msgstr "الدفعات المنتهية قريباً"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid "Expiring Products / Lots"
+msgstr "المنتجات / الدفعات المنتهية قريباً"
+#. module: retail_owner_dashboard
+#: model:ir.model.fields,field_description:retail_owner_dashboard.field_retail_owner_dashboard__id
+msgid "ID"
+msgstr "المُعرف"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid "Inventory"
+msgstr "المخزون"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid "Invoices"
+msgstr "الفواتير"
+#. module: retail_owner_dashboard
+#: model:ir.model.fields,field_description:retail_owner_dashboard.field_retail_owner_dashboard__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+#. module: retail_owner_dashboard
+#: model:ir.model.fields,field_description:retail_owner_dashboard.field_retail_owner_dashboard__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+#. module: retail_owner_dashboard
+#: model:ir.model.fields,field_description:retail_owner_dashboard.field_retail_owner_dashboard__low_stock_products
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid "Low Stock Products"
+msgstr "المنتجات منخفضة المخزون"
+#. module: retail_owner_dashboard
+#: model:ir.model.fields,field_description:retail_owner_dashboard.field_retail_owner_dashboard__orders_awaiting_pickup
+msgid "Orders Awaiting Pickup"
+msgstr "الطلبات بانتظار الاستلام"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid "Owner overview for today"
+msgstr "نظرة عامة على أعمال اليوم"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid "POS"
+msgstr "نقطة البيع"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid "POS Sales Today"
+msgstr "مبيعات نقطة البيع اليوم"
+#. module: retail_owner_dashboard
+#: model:ir.model.fields,field_description:retail_owner_dashboard.field_retail_owner_dashboard__pending_accounting_actions
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid "Pending Accounting Actions"
+msgstr "إجراءات محاسبية معلقة"
+#. module: retail_owner_dashboard
+#: model:ir.model.fields,field_description:retail_owner_dashboard.field_retail_owner_dashboard__pos_sales_today
+msgid "Pos Sales Today"
+msgstr "مبيعات نقطة البيع اليوم"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid "Products"
+msgstr "المنتجات"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid "Retail Dashboard"
+msgstr "لوحة التجزئة"
+#. module: retail_owner_dashboard
+#: model:ir.model,name:retail_owner_dashboard.model_retail_owner_dashboard
+msgid "Retail Owner Dashboard"
+msgstr "لوحة مالك التجزئة"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid "Sales Orders"
+msgstr "أوامر المبيعات"
+#. module: retail_owner_dashboard
+#: model:ir.model.fields,field_description:retail_owner_dashboard.field_retail_owner_dashboard__today_sales
+msgid "Today Sales"
+msgstr "مبيعات اليوم"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid "Today's Sales"
+msgstr "مبيعات اليوم"
+#. module: retail_owner_dashboard
+#: model:ir.model.fields,field_description:retail_owner_dashboard.field_retail_owner_dashboard__top_selling_products
+msgid "Top Selling Products"
+msgstr "المنتجات الأكثر مبيعاً"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid "Top Selling Products (Last 30 Days)"
+msgstr "المنتجات الأكثر مبيعاً (آخر 30 يوماً)"
+#. module: retail_owner_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_owner_dashboard.retail_owner_dashboard_form
+msgid "Website Orders Awaiting Pickup"
+msgstr "طلبات الموقع بانتظار الاستلام"

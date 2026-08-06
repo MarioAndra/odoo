@@ -1,0 +1,146 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* retail_pickup_only
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260715\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-06 13:07+0000\n"
+"PO-Revision-Date: 2026-08-06 13:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_total
+msgid "<span>Free</span>"
+msgstr "<span>مجاني</span>"
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_confirmation
+msgid "<strong>Email:</strong>"
+msgstr "<strong>البريد الإلكتروني:</strong>"
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_confirmation
+msgid "<strong>Phone:</strong>"
+msgstr "<strong>الهاتف:</strong>"
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_checkout
+msgid "<strong>Pickup only.</strong>"
+msgstr "<strong>الاستلام فقط.</strong>"
+#. module: retail_pickup_only
+#. odoo-python
+#: code:addons/retail_pickup_only/controllers/main.py:0
+msgid ""
+"Bring your order number to the store and pay during pickup. We will prepare "
+"your items using the standard Odoo sales order flow."
+msgstr "أحضر رقم طلبك إلى المتجر وادفع عند الاستلام. سنقوم بتجهيز طلبك وفق مسار أوامر البيع المعتاد في أودو."
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_payment
+msgid ""
+"Choose the store payment option below to place your pickup order. Online card\n"
+"                processing is intentionally not used in this sprint."
+msgstr "اختر خيار الدفع في المتجر أدناه لتأكيد طلب الاستلام. لا تُستخدم معالجة البطاقات عبر الإنترنت في هذه المرحلة."
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_confirmation
+msgid "Contact Information"
+msgstr "معلومات التواصل"
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_address_on_checkout
+msgid "Customer"
+msgstr "العميل"
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_total
+msgid "Delivery"
+msgstr "التوصيل"
+#. module: retail_pickup_only
+#: model:ir.model.fields,field_description:retail_pickup_only.field_sale_order__display_name
+#: model:ir.model.fields,field_description:retail_pickup_only.field_website__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+
+#. module: retail_pickup_only
+#: model:ir.model.fields,field_description:retail_pickup_only.field_sale_order__id
+#: model:ir.model.fields,field_description:retail_pickup_only.field_website__id
+msgid "ID"
+msgstr "المُعرف"
+
+
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_confirmation
+msgid "Order Number"
+msgstr "رقم الطلب"
+#. module: retail_pickup_only
+#: model:ir.model.fields.selection,name:retail_pickup_only.selection__sale_order__retail_fulfillment_method__pickup
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_address_on_checkout
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_total
+msgid "Pickup"
+msgstr "الاستلام"
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_confirmation
+msgid "Pickup Instructions"
+msgstr "تعليمات الاستلام"
+#. module: retail_pickup_only
+#. odoo-python
+#: code:addons/retail_pickup_only/controllers/main.py:0
+msgid "Place pickup order"
+msgstr "تأكيد طلب الاستلام"
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_total
+msgid "Price will be updated after choosing a delivery method"
+msgstr "سيتم تحديث السعر بعد اختيار طريقة التوصيل"
+#. module: retail_pickup_only
+#: model:ir.model.fields,field_description:retail_pickup_only.field_sale_order__retail_fulfillment_method
+msgid "Retail Fulfillment Method"
+msgstr "طريقة تنفيذ الطلب"
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_checkout
+msgid ""
+"Review your contact details and continue to the payment step to place the\n"
+"                            order for in-store pickup."
+msgstr "راجع بيانات التواصل وتابع إلى خطوة الدفع لتأكيد الطلب للاستلام من المتجر."
+#. module: retail_pickup_only
+#: model:ir.model,name:retail_pickup_only.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+
+#. module: retail_pickup_only
+#. odoo-python
+#: code:addons/retail_pickup_only/controllers/main.py:0
+msgid "Shop Checkout"
+msgstr "إتمام الطلب"
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_confirmation
+msgid "Store Information"
+msgstr "معلومات المتجر"
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_checkout
+msgid "Store pickup"
+msgstr "الاستلام من المتجر"
+#. module: retail_pickup_only
+#: model:ir.model,name:retail_pickup_only.model_website
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+
+#. module: retail_pickup_only
+#. odoo-python
+#: code:addons/retail_pickup_only/models/sale_order.py:0
+msgid "Your cart is not ready to be placed, please verify previous steps."
+msgstr "سلة التسوق الخاصة بك غير جاهزة للتأكيد، يرجى التحقق من الخطوات السابقة."
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_address_page
+msgid ""
+"Your order will be collected from the store. No delivery address or shipping method\n"
+"                is required."
+msgstr "سيتم استلام طلبك من المتجر. لا حاجة لعنوان توصيل أو طريقة شحن."
+#. module: retail_pickup_only
+#: model_terms:ir.ui.view,arch_db:retail_pickup_only.retail_pickup_only_confirmation
+msgid "Your pickup order has been placed successfully."
+msgstr "تم تأكيد طلب الاستلام الخاص بك بنجاح."

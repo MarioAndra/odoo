@@ -1,0 +1,126 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* retail_cash_on_pickup
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260715\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-06 13:07+0000\n"
+"PO-Revision-Date: 2026-08-06 13:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+
+#. module: retail_cash_on_pickup
+#: model_terms:payment.provider,pending_msg:retail_cash_on_pickup.payment_provider_cash_on_pickup
+msgid ""
+"<i>Your pickup order has been confirmed.</i><br>Please pay in cash when collecting\n"
+"                your items from the store."
+msgstr "<i>تم تأكيد طلب الاستلام الخاص بك.</i><br>يرجى الدفع نقداً عند استلام طلبك من المتجر."
+#. module: retail_cash_on_pickup
+#: model_terms:ir.ui.view,arch_db:retail_cash_on_pickup.retail_cash_on_pickup_confirmation_page
+msgid "<span>Order</span>"
+msgstr "<span>الطلب</span>"
+#. module: retail_cash_on_pickup
+#. odoo-python
+#: code:addons/retail_cash_on_pickup/controllers/payment.py:0
+msgid "Awaiting cash on delivery."
+msgstr "بانتظار الدفع النقدي عند الاستلام."
+#. module: retail_cash_on_pickup
+#: model:ir.model.fields.selection,name:retail_cash_on_pickup.selection__payment_provider__custom_mode__cash_on_pickup
+#: model:payment.method,name:retail_cash_on_pickup.payment_method_cash_on_pickup
+#: model:payment.provider,name:retail_cash_on_pickup.payment_provider_cash_on_pickup
+msgid "Cash on Pickup"
+msgstr "الدفع عند الاستلام"
+#. module: retail_cash_on_pickup
+#. odoo-python
+#: code:addons/retail_cash_on_pickup/controllers/payment.py:0
+msgid "Cash on pickup is only available for pickup orders."
+msgstr "الدفع عند الاستلام متاح فقط لطلبات الاستلام."
+#. module: retail_cash_on_pickup
+#: model_terms:ir.ui.view,arch_db:retail_cash_on_pickup.retail_cash_on_pickup_confirmation_page
+msgid "Continue Shopping"
+msgstr "متابعة التسوق"
+#. module: retail_cash_on_pickup
+#: model:ir.model.fields,field_description:retail_cash_on_pickup.field_payment_provider__custom_mode
+msgid "Custom Mode"
+msgstr "الوضع المخصص"
+
+
+#. module: retail_cash_on_pickup
+#: model:ir.model.fields,field_description:retail_cash_on_pickup.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:retail_cash_on_pickup.field_payment_transaction__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+
+#. module: retail_cash_on_pickup
+#: model:ir.model.fields,field_description:retail_cash_on_pickup.field_payment_provider__id
+#: model:ir.model.fields,field_description:retail_cash_on_pickup.field_payment_transaction__id
+msgid "ID"
+msgstr "المُعرف"
+
+
+#. module: retail_cash_on_pickup
+#: model_terms:ir.ui.view,arch_db:retail_cash_on_pickup.retail_cash_on_pickup_confirmation_page
+msgid "Order Number:"
+msgstr "رقم الطلب:"
+#. module: retail_cash_on_pickup
+#: model:ir.model,name:retail_cash_on_pickup.model_payment_provider
+msgid "Payment Provider"
+msgstr "مزود الدفع"
+
+
+#. module: retail_cash_on_pickup
+#: model:ir.model,name:retail_cash_on_pickup.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "معاملة السداد"
+
+
+#. module: retail_cash_on_pickup
+#: model_terms:ir.ui.view,arch_db:retail_cash_on_pickup.retail_cash_on_pickup_confirmation_page
+msgid "Return To Homepage"
+msgstr "العودة إلى الصفحة الرئيسية"
+#. module: retail_cash_on_pickup
+#: model_terms:ir.ui.view,arch_db:retail_cash_on_pickup.retail_cash_on_pickup_confirmation_page
+msgid ""
+"Thank you for your order. Our team will contact you via WhatsApp\n"
+"                                shortly to confirm your order and arrange the delivery."
+msgstr "شكراً لطلبك. سيتواصل معك فريقنا عبر واتساب قريباً لتأكيد الطلب وترتيب التسليم."
+#. module: retail_cash_on_pickup
+#: model_terms:ir.ui.view,arch_db:retail_cash_on_pickup.retail_cash_on_pickup_confirmation_page
+msgid "Your order has been received successfully."
+msgstr "تم استلام طلبك بنجاح."
+#. module: retail_cash_on_pickup
+#: model_terms:ir.ui.view,arch_db:retail_cash_on_pickup.retail_cash_on_pickup_confirmation_page
+msgid ""
+"Your order is now being reviewed and will be prepared for delivery\n"
+"                                as soon as possible."
+msgstr "طلباتك قيد المراجعة الآن وسيتم تجهيزها للتسليم في أقرب وقت ممكن."
+#. module: retail_cash_on_pickup
+#: model_terms:payment.provider,auth_msg:retail_cash_on_pickup.payment_provider_cash_on_pickup
+msgid "Your payment has been authorized."
+msgstr "تمت الموافقة على دفعتك."
+#. module: retail_cash_on_pickup
+#: model_terms:payment.provider,cancel_msg:retail_cash_on_pickup.payment_provider_cash_on_pickup
+msgid "Your payment has been cancelled."
+msgstr "تم إلغاء دفعتك."
+#. module: retail_cash_on_pickup
+#: model_terms:payment.provider,done_msg:retail_cash_on_pickup.payment_provider_cash_on_pickup
+msgid "Your payment has been processed."
+msgstr "تمت معالجة دفعتك."
+#. module: retail_cash_on_pickup
+#. odoo-python
+#: code:addons/retail_cash_on_pickup/models/payment_provider.py:0
+msgid "cash on pickup is reserved for pickup orders"
+msgstr "الدفع عند الاستلام محجوز لطلبات الاستلام"
+#. module: retail_cash_on_pickup
+#. odoo-python
+#: code:addons/retail_cash_on_pickup/models/payment_provider.py:0
+msgid "pickup orders only allow cash on pickup"
+msgstr "طلبات الاستلام تسمح فقط بالدفع عند الاستلام"

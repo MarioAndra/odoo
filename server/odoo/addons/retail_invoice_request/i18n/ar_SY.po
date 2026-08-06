@@ -1,0 +1,102 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* retail_invoice_request
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260715\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-06 13:07+0000\n"
+"PO-Revision-Date: 2026-08-06 13:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+
+#. module: retail_invoice_request
+#: model_terms:ir.ui.view,arch_db:retail_invoice_request.retail_invoice_request_confirmation
+msgid "<strong>Invoice Request:</strong>"
+msgstr "<strong>طلب الفاتورة:</strong>"
+#. module: retail_invoice_request
+#: model:ir.model,name:retail_invoice_request.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+
+#. module: retail_invoice_request
+#: model:ir.model,website_form_label:retail_invoice_request.model_res_partner
+msgid "Create a Customer"
+msgstr "إنشاء عميل"
+#. module: retail_invoice_request
+#: model:ir.model.fields,field_description:retail_invoice_request.field_res_partner__display_name
+#: model:ir.model.fields,field_description:retail_invoice_request.field_sale_order__display_name
+#: model:ir.model.fields,field_description:retail_invoice_request.field_website__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+
+#. module: retail_invoice_request
+#: model:ir.model.fields,help:retail_invoice_request.field_res_partner__retail_invoice_request_default
+#: model:ir.model.fields,help:retail_invoice_request.field_res_users__retail_invoice_request_default
+msgid ""
+"Enable this preference to preselect the invoice request option on future "
+"website pickup orders."
+msgstr "فعّل هذا التفضيل لتحديد خيار طلب الفاتورة مسبقاً في طلبات الاستلام القادمة من الموقع."
+#. module: retail_invoice_request
+#: model:ir.model.fields,field_description:retail_invoice_request.field_res_partner__id
+#: model:ir.model.fields,field_description:retail_invoice_request.field_sale_order__id
+#: model:ir.model.fields,field_description:retail_invoice_request.field_website__id
+msgid "ID"
+msgstr "المُعرف"
+
+
+#. module: retail_invoice_request
+#: model:ir.model.fields,help:retail_invoice_request.field_sale_order__retail_invoice_requested
+msgid ""
+"Indicates whether the customer asked for an invoice during website checkout."
+msgstr "يشير إلى ما إذا كان العميل طلب فاتورة أثناء إتمام الطلب من الموقع."
+#. module: retail_invoice_request
+#: model:ir.model.fields,field_description:retail_invoice_request.field_sale_order__retail_invoice_requested
+msgid "Invoice Requested"
+msgstr "فاتورة مطلوبة"
+#. module: retail_invoice_request
+#: model_terms:ir.ui.view,arch_db:retail_invoice_request.retail_invoice_request_confirmation
+msgid "Not requested"
+msgstr "غير مطلوب"
+#. module: retail_invoice_request
+#: model:ir.model.fields,field_description:retail_invoice_request.field_res_partner__retail_invoice_request_default
+#: model:ir.model.fields,field_description:retail_invoice_request.field_res_users__retail_invoice_request_default
+msgid "Request Invoice By Default"
+msgstr "طلب الفاتورة افتراضياً"
+#. module: retail_invoice_request
+#: model_terms:ir.ui.view,arch_db:retail_invoice_request.retail_invoice_request_payment
+msgid "Request an invoice for this pickup order"
+msgstr "اطلب فاتورة لهذا الطلب"
+#. module: retail_invoice_request
+#: model_terms:ir.ui.view,arch_db:retail_invoice_request.retail_invoice_request_confirmation
+msgid "Requested"
+msgstr "مطلوب"
+#. module: retail_invoice_request
+#: model:ir.model.fields,field_description:retail_invoice_request.field_sale_order__retail_invoice_request_manually_set
+msgid "Retail Invoice Request Manually Set"
+msgstr "تحديد طلب الفاتورة يدوياً"
+#. module: retail_invoice_request
+#: model:ir.model,name:retail_invoice_request.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+
+#. module: retail_invoice_request
+#: model_terms:ir.ui.view,arch_db:retail_invoice_request.retail_invoice_request_payment
+msgid ""
+"This stores the customer's preference on the sales order and contact for "
+"future localization work."
+msgstr "يخزّن هذا تفضيل العميل على أمر البيع وجهة الاتصال لأعمال الترجمة القادمة."
+#. module: retail_invoice_request
+#: model:ir.model,name:retail_invoice_request.model_website
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
