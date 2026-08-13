@@ -247,19 +247,44 @@ body[data-retail-ui="enabled"]:not(.editor_enable) .retail-product-page {
     }
 
     #add_to_cart {
-        min-height: 3rem;
+        height: 3rem;
+        min-height: 0;
+        display: inline-flex;
+        align-items: center;
         justify-content: center;
+        padding-top: 0;
+        padding-bottom: 0;
     }
 
     .css_quantity {
+        height: 3rem;
+        min-height: 0;
         border-radius: 999px;
         overflow: hidden;
-        min-height: 3rem;
+        flex-wrap: nowrap;
     }
 
-    .css_quantity .form-control,
-    .css_quantity .btn {
-        min-height: 3rem;
+    .css_quantity .css_quantity_minus,
+    .css_quantity .css_quantity_plus {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 0;
+        width: 2.5rem;
+        padding-top: 0;
+        padding-bottom: 0;
+        line-height: 1;
+    }
+
+    .css_quantity .css_quantity_minus i,
+    .css_quantity .css_quantity_plus i {
+        line-height: 1;
+    }
+
+    .css_quantity .form-control {
+        height: 100% !important;
+        min-height: 0;
+        padding: 0;
     }
 
     .o_wsale_product_details_content_section_cta small {
@@ -309,6 +334,35 @@ body[data-retail-ui="enabled"]:not(.editor_enable).o_website_sale_checkout {
     .o_cart_total table td,
     .o_cart_total table strong {
         font-size: 0.98rem;
+    }
+}
+
+body[data-retail-ui="enabled"]:not(.editor_enable) {
+    .retail-checkout-loading {
+        position: fixed;
+        inset: 0;
+        z-index: 1080;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(4px);
+    }
+
+    .retail-checkout-loading__content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.9rem;
+        padding: 2rem 2.75rem;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.16);
+    }
+
+    .retail-checkout-loading__label {
+        font-weight: 600;
     }
 }
 

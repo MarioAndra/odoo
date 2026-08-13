@@ -30,6 +30,7 @@
         'web.assets_frontend': [
             'retail_base/static/src/scss/retail_base_frontend.scss',
             'retail_base/static/src/js/retail_base_frontend.js',
+            'retail_base/static/src/js/retail_checkout_loading.js',
         ],
     },
     'installable': True,

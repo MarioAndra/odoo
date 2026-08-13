@@ -219,4 +219,24 @@
             <attribute name="class" add="retail-cart-line-card" separator=" "/>
         </xpath>
     </template>
+
+    <template
+        id="retail_base_checkout_loading_overlay"
+        inherit_id="website_sale.checkout_layout"
+        name="Retail Base Checkout Loading Overlay"
+    >
+        <xpath expr="//div[@id='wrap']" position="inside">
+            <div
+                id="retail_checkout_loading"
+                class="retail-checkout-loading d-none"
+                role="status"
+                aria-live="polite"
+            >
+                <div class="retail-checkout-loading__content">
+                    <span class="spinner-border text-primary" role="status" aria-hidden="true"></span>
+                    <span class="retail-checkout-loading__label">جاري معالجة طلبك...</span>
+                </div>
+            </div>
+        </xpath>
+    </template>
 </odoo>
