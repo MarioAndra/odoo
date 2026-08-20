@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_template_form_retail_simple" model="ir.ui.view">
+        <field name="name">product.template.form.retail.simple</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <form string="Product" duplicate="false">
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <field name="sale_ok" invisible="1"/>
+                    <field name="purchase_ok" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field
+                        name="image_1920"
+                        widget="image"
+                        class="oe_avatar"
+                        options="{'convert_to_webp': True, 'preview_image': 'image_128', 'zoom': True}"
+                    />
+                    <div class="oe_title">
+                        <label for="name" string="Product"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Cheese Burger"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Basic Info">
+                            <field name="type" widget="radio" options="{'horizontal': True}"/>
+                            <field name="categ_id" string="Category"/>
+                            <field name="default_code" string="SKU"/>
+                            <field name="barcode"/>
+                            <field
+                                name="uom_id"
+                                widget="many2one_uom"
+                                groups="uom.group_uom"
+                                invisible="type == 'service'"
+                                options="{'no_quick_create': True}"
+                            />
+                        </group>
+                        <group string="Pricing">
+                            <field
+                                name="list_price"
+                                widget="monetary"
+                                options="{'currency_field': 'currency_id', 'field_digits': True}"
+                            />
+                            <field
+                                name="taxes_id"
+                                widget="many2many_tags"
+                                options="{'no_create': True}"
+                            />
+                            <field
+                                name="description_sale"
+                                placeholder="Short description shown on orders and invoices."
+                            />
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Website">
+                            <field name="is_published" widget="boolean_toggle"/>
+                            <field
+                                name="public_categ_ids"
+                                widget="many2many_tags"
+                                string="Website Categories"
+                                invisible="not is_published"
+                            />
+                        </group>
+                        <group string="POS">
+                            <field name="available_in_pos" widget="boolean_toggle"/>
+                            <field
+                                name="pos_categ_ids"
+                                widget="many2many_tags"
+                                string="POS Categories"
+                                invisible="not available_in_pos"
+                            />
+                            <field
+                                name="to_weight"
+                                invisible="not available_in_pos or type == 'service'"
+                            />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_retail_products" model="ir.actions.act_window">
+        <field name="context">{
+            'default_sale_ok': 1,
+            'default_purchase_ok': 0
+        }</field>
+        <field name="view_ids" eval="[
+            Command.clear(),
+            Command.create({'view_mode': 'kanban'}),
+            Command.create({'view_mode': 'list'}),
+            Command.create({
+                'view_mode': 'form',
+                'view_id': ref('retail_base.view_product_template_form_retail_simple'),
+            }),
+        ]"/>
+    </record>
+</odoo>

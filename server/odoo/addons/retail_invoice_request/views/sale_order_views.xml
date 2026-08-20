@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="view_order_form_retail_invoice_request" model="ir.ui.view">
         <field name="name">sale.order.form.retail.invoice.request</field>
@@ -9,6 +9,7 @@
                 <field name="retail_fulfillment_method" readonly="1"/>
                 <field name="retail_invoice_requested"/>
             </xpath>
+            <xpath expr="//chatter" position="replace"/>
         </field>
     </record>
 </odoo>

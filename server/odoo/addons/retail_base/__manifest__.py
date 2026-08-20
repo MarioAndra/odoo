@@ -19,7 +19,10 @@
     'data': [
         'security/retail_base_groups.xml',
         'views/res_config_settings_views.xml',
+        'views/retail_product_views.xml',
         'views/retail_base_menus.xml',
+        'views/retail_invoice_views.xml',
+        'views/retail_stock_views.xml',
         'views/retail_base_templates.xml',
         'views/retail_base_website_sale_templates.xml',
     ],

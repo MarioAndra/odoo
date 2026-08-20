@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_retail_simple" model="ir.ui.view">
+        <field name="name">stock.picking.form.retail.simple</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//chatter" position="replace"/>
+        </field>
+    </record>
+
+    <record id="action_retail_inventory" model="ir.actions.act_window">
+        <field name="view_ids" eval="[
+            Command.clear(),
+            Command.create({'view_mode': 'list'}),
+            Command.create({
+                'view_mode': 'form',
+                'view_id': ref('retail_base.view_picking_form_retail_simple'),
+            }),
+            Command.create({'view_mode': 'kanban'}),
+        ]"/>
+    </record>
+</odoo>

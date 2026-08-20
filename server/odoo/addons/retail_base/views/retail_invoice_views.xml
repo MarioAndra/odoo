@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_retail_simple" model="ir.ui.view">
+        <field name="name">account.move.form.retail.simple</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//chatter" position="replace"/>
+        </field>
+    </record>
+
+    <record id="action_retail_invoices" model="ir.actions.act_window">
+        <field name="view_ids" eval="[
+            Command.clear(),
+            Command.create({'view_mode': 'list'}),
+            Command.create({
+                'view_mode': 'form',
+                'view_id': ref('retail_base.view_move_form_retail_simple'),
+            }),
+            Command.create({'view_mode': 'graph'}),
+            Command.create({'view_mode': 'pivot'}),
+        ]"/>
+    </record>
+</odoo>
