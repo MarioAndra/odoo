@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_currency_price_public,product.currency.price.public,model_product_currency_price,base.group_public,1,0,0,0
+access_product_currency_price_portal,product.currency.price.portal,model_product_currency_price,base.group_portal,1,0,0,0
+access_product_currency_price_user,product.currency.price.user,model_product_currency_price,base.group_user,1,0,0,0
+access_product_currency_price_manager,product.currency.price.manager,model_product_currency_price,base.group_system,1,1,1,1

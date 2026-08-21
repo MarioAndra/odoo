@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Currency Selector in the default header -->
+    <template id="template_header_currency_selector"
+              inherit_id="website.template_header_default">
+        <xpath expr="//t[@t-call='website.placeholder_header_search_box']" position="before">
+            <t t-call="multi_currency_pricing.currency_selector"/>
+        </xpath>
+    </template>
+
+    <!-- Currency Selector Component -->
+    <template id="currency_selector" name="Currency Selector">
+        <t t-set="selected_currency" t-value="website.get_selected_currency()"/>
+        <t t-set="available_currencies"
+           t-value="request.env['res.currency'].sudo().search([('active', '=', True)])"/>
+        <t t-if="len(available_currencies) > 1">
+            <li class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" role="button"
+                   data-bs-toggle="dropdown" aria-expanded="false">
+                    <span class="me-1" t-out="selected_currency.symbol"/>
+                    <span class="d-none d-md-inline" t-out="selected_currency.name"/>
+                </a>
+                <div class="dropdown-menu dropdown-menu-end">
+                    <t t-foreach="available_currencies" t-as="curr">
+                        <a t-if="curr != selected_currency"
+                           t-attf-href="/shop/change_currency/{{ curr.name }}"
+                           class="dropdown-item">
+                            <span class="me-1" t-out="curr.symbol"/>
+                            <span t-out="curr.name"/>
+                        </a>
+                        <a t-else=""
+                           href="#"
+                           class="dropdown-item active disabled"
+                           aria-current="true">
+                            <span class="me-1" t-out="curr.symbol"/>
+                            <span t-out="curr.name"/>
+                        </a>
+                    </t>
+                </div>
+            </li>
+        </t>
+    </template>
+
+    <!-- Override product tile to handle no-price-in-currency -->
+    <template id="products_item_currency_prices"
+              inherit_id="website_sale.products_item">
+        <xpath expr="//div[hasclass('product_price')]" position="replace">
+            <t t-set="template_price_vals" t-value="get_product_prices(product)"/>
+            <div class="product_price" aria-label="Price information">
+                <t t-if="template_price_vals.get('no_price_in_currency')">
+                    <span class="text-muted fst-italic small"
+                          t-esc="'Not available in this currency'"/>
+                </t>
+                <t t-else="">
+                    <span
+                        class="mb-0 fw-bold"
+                        aria-label="Sale price"
+                        t-if="template_price_vals['price_reduce'] or not website.prevent_zero_price_sale"
+                        t-out="template_price_vals['price_reduce']"
+                        t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"
+                    />
+                    <t
+                        t-if="'base_price' in template_price_vals and (template_price_vals['base_price'] &gt; template_price_vals['price_reduce']) and (template_price_vals['price_reduce'] or not website.prevent_zero_price_sale)"
+                        name="product_base_price"
+                    >
+                        <del
+                            aria-label="Original price"
+                            t-attf-class="text-muted me-1 mb-0"
+                            style="white-space: nowrap;"
+                        >
+                            <small
+                                t-esc="template_price_vals['base_price']"
+                                t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"
+                            />
+                        </del>
+                    </t>
+                </t>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Override product detail page price to handle no-price-in-currency -->
+    <template id="product_price_currency_prices"
+              inherit_id="website_sale.product_price">
+        <xpath expr="//div[@name='product_price']" position="attributes">
+            <attribute name="t-attf-class">
+                product_price {{'d-none' if combination_info.get('prevent_zero_price_sale') and not combination_info.get('no_price_in_currency') else 'd-inline-block'}} {{'d-none' if combination_info.get('no_price_in_currency') else ''}}
+            </attribute>
+        </xpath>
+        <xpath expr="//div[@name='product_price']" position="inside">
+            <div t-if="combination_info.get('no_price_in_currency')"
+                 class="text-muted fst-italic">
+                Not available in this currency
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Hide Add to Cart button when product has no price in currency (product detail page) -->
+    <template id="product_detail_cta_currency_prices"
+              inherit_id="website_sale.cta_wrapper">
+        <xpath expr="//div[@id='add_to_cart_wrap']" position="attributes">
+            <attribute name="t-attf-class">
+                {{'d-none' if combination_info.get('no_price_in_currency') else 'd-flex'}} flex-grow-1 flex-lg-grow-0 flex-wrap align-items-center gap-2 {{'' if is_50_pc else ' w-100'}}
+            </attribute>
+        </xpath>
+    </template>
+
+    <!-- Hide Add to Cart button on product tiles when no price in currency -->
+    <template id="product_tile_actions_currency_prices"
+              inherit_id="website_sale.shop_product_buttons">
+        <xpath expr="//div[hasclass('o_wsale_product_action_row')]" position="attributes">
+            <attribute name="t-attf-class">
+                o_wsale_product_action_row {{'d-none' if get_product_prices(product).get('no_price_in_currency') else ''}}
+            </attribute>
+        </xpath>
+    </template>
+
+</odoo>

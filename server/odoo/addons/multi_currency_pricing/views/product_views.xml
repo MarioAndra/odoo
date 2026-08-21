@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================ -->
+    <!-- Standard backend product form (Sales > Products > New)        -->
+    <!-- ============================================================ -->
+    <record id="product_template_form_view_multi_currency" model="ir.ui.view">
+        <field name="name">product.template.form.multi.currency</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Currency Prices" name="currency_prices"
+                      groups="base.group_system">
+                    <div class="alert alert-info" role="alert">
+                        <strong>Currency Prices:</strong>
+                        Define independent prices for each currency.
+                        No currency conversion is performed.
+                        If a currency has no price defined, the product will
+                        not be available in that currency on the website.
+                    </div>
+                    <field name="currency_prices">
+                        <list editable="bottom">
+                            <field name="currency_id"
+                                   string="Currency"
+                                   options="{'no_create': True}"/>
+                            <field name="price"
+                                   string="Price"
+                                   widget="monetary"
+                                   options="{'currency_field': 'currency_id'}"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- POS "Add Product" dialog (standalone form)                    -->
+    <!-- ============================================================ -->
+    <record id="product_template_form_normalized_pos_multi_currency" model="ir.ui.view">
+        <field name="name">product.template.view.form.normalized.pos.multi.currency</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="point_of_sale.product_template_view_form_normalized_pos"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/group[@name='name']" position="after">
+                <separator string="Currency Prices" colspan="2"/>
+                <field name="currency_prices" colspan="2">
+                    <list editable="bottom">
+                        <field name="currency_id"
+                               string="Currency"
+                               options="{'no_create': True}"/>
+                        <field name="price"
+                               string="Price"
+                               widget="monetary"
+                               options="{'currency_field': 'currency_id'}"/>
+                    </list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Retail module product form (standalone form)                  -->
+    <!-- ============================================================ -->
+    <record id="view_product_template_form_retail_multi_currency" model="ir.ui.view">
+        <field name="name">product.template.form.retail.multi.currency</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="retail_base.view_product_template_form_retail_simple"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group[last()]" position="after">
+                <group string="Currency Prices" colspan="2">
+                    <div class="alert alert-info mb-3" role="alert">
+                        Independent prices per currency. No conversion is performed.
+                    </div>
+                    <field name="currency_prices" nolabel="1" colspan="2">
+                        <list editable="bottom">
+                            <field name="currency_id"
+                                   string="Currency"
+                                   options="{'no_create': True}"/>
+                            <field name="price"
+                                   string="Price"
+                                   widget="monetary"
+                                   options="{'currency_field': 'currency_id'}"/>
+                        </list>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
